@@ -1,7 +1,9 @@
 import { UserButton } from '@clerk/nextjs';
 import { LockKeyhole } from 'lucide-react';
 import { AuthShell } from '@/components/auth-shell';
+import { redirect } from 'next/navigation';
 export default function Access() {
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect('/setup');
   return (
     <AuthShell>
       <div className="access-panel">
